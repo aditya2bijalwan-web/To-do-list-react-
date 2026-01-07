@@ -9,26 +9,22 @@ function Todo() {
   const [editIndex, setEditIndex] = useState(null);
   const [editValue, setEditValue] = useState("");
 
-  // ADD TASK
   function addTask() {
     if (!activity.trim()) return;
     setTasks([...tasks, activity]);
     setActivity("");
   }
 
-  // DELETE TASK
   function deleteTask(index) {
     const newTasks = tasks.filter((_, i) => i !== index);
     setTasks(newTasks);
   }
 
-  // START EDIT
   function startEdit(index) {
     setEditIndex(index);
     setEditValue(tasks[index]);
   }
 
-  // SAVE EDIT
   function saveEdit(index) {
     const updatedTasks = [...tasks];
     updatedTasks[index] = editValue;
@@ -39,6 +35,11 @@ function Todo() {
 
   return (
     <div className="w-full max-w-xl flex flex-col gap-6">
+
+      {/* HEADING */}
+      <h1 className="text-4xl font-bold text-white text-center">
+        📝 To Do List
+      </h1>
 
       {/* Input Section */}
       <div className="flex gap-3">
@@ -63,14 +64,11 @@ function Todo() {
           key={i}
           className="bg-white text-black flex justify-between items-center px-4 py-3 rounded-lg shadow"
         >
-          {/* LEFT SIDE */}
           <div className="flex items-center gap-3 flex-1">
-
             <span className="bg-yellow-300 px-3 py-1 rounded">
               {i + 1}
             </span>
 
-            {/* EDIT MODE */}
             {editIndex === i ? (
               <input
                 type="text"
@@ -83,10 +81,7 @@ function Todo() {
             )}
           </div>
 
-          {/* RIGHT SIDE ICONS */}
           <div className="flex gap-4 ml-3">
-
-            {/* SAVE OR EDIT */}
             {editIndex === i ? (
               <MdSave
                 className="text-2xl text-green-600 cursor-pointer"
@@ -99,7 +94,6 @@ function Todo() {
               />
             )}
 
-            {/* DELETE */}
             <RiDeleteBack2Line
               className="text-2xl text-red-600 cursor-pointer"
               onClick={() => deleteTask(i)}
